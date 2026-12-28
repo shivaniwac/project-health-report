@@ -6,6 +6,8 @@ An n8n workflow that reads a project sheet every Friday, sets each project to Re
 
 [![Watch the 58-second demo](docs/images/cover.png)](docs/demo.mp4)
 
+**This is a project page. The workflow file is not public.** Want this for your team? [Message me on LinkedIn](https://www.linkedin.com/in/shivaniwhachal24/).
+
 ## The problem
 
 A project can look healthy only because nobody has updated its row. Someone with many projects has to open every row, compare the numbers and remember last week's status. This workflow does that check and says which project needs a call first.
@@ -76,7 +78,7 @@ From the run on 24 December 2026, with sample projects.
 
 </details>
 
-The demo and screenshots show version 1. The file in this repo is version 1.1, which adds the passed finish date, Done and shared name rules, and a stricter number check. It was tested with stand-in services, not yet with the live accounts. The new template has seven sample projects.
+The demo and screenshots show version 1. The current version is 1.1, which adds the passed finish date, Done and shared name rules, and a stricter number check. It ran with live accounts on 28 December 2026: 7 projects gave 2 Red, 1 Amber, 2 No data, 1 Green and 1 Done. The failure cases were tested with stand-in services. The new template has seven sample projects.
 
 ## Problems solved along the way
 
@@ -84,18 +86,11 @@ The demo and screenshots show version 1. The file in this repo is version 1.1, w
 - **One failed step should not stop the rest.** Telegram, email and the sheet are each tried. A final check then turns the run red and names what failed.
 - **Running twice on one day** updates that day's rows instead of adding duplicates.
 
-## Run it yourself
+## The sheet
 
-1. Import [`template/project-sheet-template.xlsx`](template/project-sheet-template.xlsx) into a blank Google Sheet. Keep the tab names `Projects` and `History`.
-2. In n8n, create a new, **empty** workflow, open the **...** menu, choose **Import from file** and pick [`workflow/project-health-report.json`](workflow/project-health-report.json).
-3. In **Config**, set `sheetUrl`, `telegramChatId` and `emailTo`. Change only the values, not the field names.
-4. Add your own credentials for Gemini, Telegram, Gmail and Google Sheets.
-5. Click **Execute** and check both messages.
-6. Click **Publish** so it runs every Friday.
+[`template/project-sheet-template.xlsx`](template/project-sheet-template.xlsx) shows the columns the workflow reads, with seven sample projects.
 
-Every node, every failure case and troubleshooting: [docs/WORKFLOW.md](docs/WORKFLOW.md)
-
-The file contains no keys. Never commit a workflow after typing your own chat ID, email or sheet link into it.
+Every step and every failure case: [docs/WORKFLOW.md](docs/WORKFLOW.md)
 
 ## Limits
 

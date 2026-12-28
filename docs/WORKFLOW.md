@@ -66,5 +66,5 @@ These cases were tested with stand-in services, not with the live accounts.
 
 ## Security and privacy
 
-- The workflow file holds no keys, chat ID, email or sheet link.
+- Keys stay in the n8n credentials, not in the workflow.
 - Project names, status, reasons, facts and notes go to Gemini. Owner names are sent only if you write them in the notes.
