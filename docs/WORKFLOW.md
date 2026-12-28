@@ -20,7 +20,7 @@
 | 5 | Calculate Status | Applies the rules and compares with the last report |
 | 6 | Any Projects? | Skips the AI when there is nothing to report |
 | 7 | Write Summaries with Gemini | Writes a summary and one question per project |
-| 8 | Check AI Text | Removes AI text that contains a number not in the data |
+| 8 | Check AI Text | Removes a summary or question that contains a number not in the data |
 | 9 | Build Report | Puts the worst project first and builds the Telegram text and the email |
 | 10 | Format for Telegram | Splits long reports to stay under Telegram's limit |
 | 11 | Telegram Report | Sends the short version |
@@ -47,7 +47,7 @@ A missing or unreadable value shows No data and names the column.
 | Failure | What still happens | Run |
 | --- | --- | --- |
 | Gemini fails | The report goes out with colours and reasons, without AI text | Red |
-| AI writes a number not in the data | That project's AI text is removed | Green |
+| AI writes a number not in the data | That summary or question is removed | Green |
 | Telegram fails | Email is sent and history is saved | Red |
 | Gmail fails | Telegram is sent and history is saved | Red |
 | Projects tab cannot be read | The other steps are still tried | Red |
@@ -61,6 +61,7 @@ These cases were tested with stand-in services, not with the live accounts.
 | `chat not found` | Open your bot in Telegram and press **Start**, then check the chat ID |
 | `Invalid email address` | Keep the Config field name `emailTo`. Change only its value |
 | `Unable to sign without access token` | Open the Google Sheets credential and sign in again |
+| `this project name is used in 2 rows` | Give each project its own name |
 | Every project says "First report" | The `History` tab has no rows from an earlier day |
 
 ## Security and privacy

@@ -1,6 +1,6 @@
 # Project Health Report
 
-An n8n workflow that reads a project sheet every Friday, sets each project to Red, Amber, Green or No data with fixed rules, and sends one report by Telegram and email. AI writes the summary and one question for each project owner. It never picks the colour.
+An n8n workflow that reads a project sheet every Friday, sets each project to Red, Amber, Green, No data or Done with fixed rules, and sends one report by Telegram and email. AI writes the summary and one question for each project owner. It never picks the colour.
 
 **Built with:** n8n, JavaScript, Gemini API, Telegram Bot API, Gmail API, Google Sheets API
 
@@ -9,6 +9,10 @@ An n8n workflow that reads a project sheet every Friday, sets each project to Re
 ## The problem
 
 A project can look healthy only because nobody has updated its row. Someone with many projects has to open every row, compare the numbers and remember last week's status. This workflow does that check and says which project needs a call first.
+
+## Who it is for
+
+Project managers and team leads. It helps most if you look after many projects at once.
 
 ## How it works
 
@@ -47,9 +51,10 @@ In the run on 24 December 2026, the sample project "Car Park Lighting" was on ti
 | Budget spent minus work done | 10 points | 20 points |
 | Progress behind plan | 10 points | 20 points |
 | Critical issues open | 1 | 3 |
+| Finish date has passed and work is not complete | | Always |
 | Spending over budget | | Always |
 
-The worst check wins. A row older than 7 days shows No data, unless it is already Red. Most limits can be changed in **Config**.
+The worst check wins. A row older than 7 days shows No data, unless it is already Red or Done. A project with 100% of the work done and no critical issue shows Done. If two rows share one project name, that project shows No data until each has its own name. Most limits can be changed in **Config**.
 
 ## Sample output
 
@@ -71,9 +76,11 @@ From the run on 24 December 2026, with sample projects.
 
 </details>
 
+The demo and screenshots show version 1. The file in this repo is version 1.1, which adds the passed finish date, Done and shared name rules, and a stricter number check. It was tested with stand-in services, not yet with the live accounts. The new template has seven sample projects.
+
 ## Problems solved along the way
 
-- **AI can write a wrong number.** Code compares every number in the AI text with that project's data. If one does not match, the AI text for that project is removed and the report says so.
+- **AI can write a wrong number.** Code compares every number in the AI text with that project's data. If a number in the summary does not match, the summary is removed and the report says so. A question with a wrong number is left out.
 - **One failed step should not stop the rest.** Telegram, email and the sheet are each tried. A final check then turns the run red and names what failed.
 - **Running twice on one day** updates that day's rows instead of adding duplicates.
 
